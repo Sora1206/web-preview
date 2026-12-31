@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raya Studio Booking — Preview</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="booking-nav" aria-label="Main navigation">
+    <a class="brand-mark" href="index.html">RAYA <span>STUDIO</span></a>
+    <a href="index.html" class="back-link">Back to home</a>
+  </nav>
+  <header class="hero">
+    <div class="header-inner">
+      <div class="badge-preview">CLIENT PREVIEW • DEMO DATA</div>
+      <span class="eyebrow">RAYA 2027</span>
+      <h1>Raya Photography Studio</h1>
+      <p>Choose your Raya setup, pick an available slot, and confirm via WhatsApp.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title"><span>01</span> Select Your Raya Setup</h2>
+    <div id="packages-container" class="packages-grid"></div>
+
+    <div class="card">
+      <h2 class="section-title section-title-first"><span>02</span> Choose Date &amp; Time</h2>
+
+      <div class="calendar-box">
+        <div class="calendar-header">
+          <button id="prev-month" type="button" class="month-nav" aria-label="Previous month">&larr;</button>
+          <span id="calendar-month">March 2027</span>
+          <button id="next-month" type="button" class="month-nav" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </div>
+      <input type="hidden" id="booking-date" value="" />
+
+      <div class="field-heading">
+        <h3>Available Time Slots</h3>
+        <span id="selected-date-label" class="selection-label">Select a date</span>
+      </div>
+      <div id="slots-container" class="slots-grid">
+        <p class="hint">Pick a date on the calendar first to see open slots.</p>
+      </div>
+
+      <h2 class="section-title"><span>03</span> Your Details</h2>
+      <form id="booking-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="customer-name">Full Name</label>
+            <input id="customer-name" type="text" required minlength="2" placeholder="e.g. Aina Sofea" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="customer-phone">Phone / WhatsApp Number</label>
+            <input id="customer-phone" type="tel" required placeholder="e.g. 0123456789" autocomplete="tel" />
+          </div>
+          <div class="form-field">
+            <label for="customer-pax">Number of Pax</label>
+            <input id="customer-pax" type="number" min="1" max="12" value="4" required />
+          </div>
+          <div class="form-field">
+            <label for="customer-notes">Notes (Optional)</label>
+            <textarea id="customer-notes" rows="3" placeholder="Extra pax, baby chair, etc."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Reserve My Slot</button>
+      </form>
+      <p id="form-error" class="error-text hidden" role="alert"></p>
+    </div>
+
+    <div id="confirmation-box" class="card confirmation-box hidden" role="status" aria-live="polite">
+      <div class="success-icon">✓</div>
+      <span class="eyebrow">BOOKING RESERVED</span>
+      <h2>Almost yours!</h2>
+      <p>Reference ID: <strong id="ref-id"></strong></p>
+      <p id="ref-summary" class="hint"></p>
+      <a id="wa-link" href="#" target="_blank" rel="noopener" class="btn btn-wa">Confirm &amp; Pay via WhatsApp</a>
+      <button id="book-another" type="button" class="btn btn-outline">Test Another Booking</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>Demo preview only — bookings are saved in this browser.</p>
+  </footer>
+
+  <script src="js/preview.js"></script>
+</body>
+</html>

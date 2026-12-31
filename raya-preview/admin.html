@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Raya Bookings (Preview)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <div id="login-box" class="card login-card">
+      <div class="badge-preview">ADMIN PREVIEW</div>
+      <h2>Studio Admin</h2>
+      <p class="hint login-hint">Demo password: <strong>raya2027</strong></p>
+
+      <form id="login-form">
+        <label for="admin-pass">Admin Password</label>
+        <input id="admin-pass" type="password" placeholder="Enter password" autocomplete="current-password" />
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+      <p id="login-error" class="error-text hidden" role="alert"></p>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <div class="admin-header">
+        <div>
+          <h1>Raya Bookings Report</h1>
+          <p class="hint">Preview mode — changes are shared with the customer page.</p>
+        </div>
+        <div class="admin-header-actions">
+          <button id="toggle-add-booking" type="button" class="btn btn-outline btn-sm">+ Add booking</button>
+          <button id="export-csv" class="btn btn-primary btn-sm">Export CSV</button>
+        </div>
+      </div>
+
+      <div id="stats" class="stats-grid"></div>
+
+      <section id="add-booking-panel" class="card hidden" aria-labelledby="add-booking-title">
+        <div class="form-panel-heading">
+          <div>
+            <span class="eyebrow">STAFF BOOKING</span>
+            <h2 id="add-booking-title">Book a session for a customer</h2>
+          </div>
+          <button id="close-add-booking" type="button" class="btn btn-outline btn-sm">Close</button>
+        </div>
+        <form id="admin-booking-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="admin-package">Raya setup</label>
+              <select id="admin-package" required>
+                <option value="Setup 1">Setup 1 — Klasik Kampung · RM120</option>
+                <option value="Setup 2">Setup 2 — Minimalist Moden · RM150</option>
+                <option value="Setup 3">Setup 3 — Family Grand · RM180</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="admin-booking-date">Booking date</label>
+              <input id="admin-booking-date" type="date" min="2027-03-10" max="2027-04-10" required />
+            </div>
+            <div class="form-field form-field-wide">
+              <label>Available time</label>
+              <div id="admin-slots-container" class="slots-grid">
+                <p class="hint">Choose a date to see available times.</p>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="admin-customer-name">Customer name</label>
+              <input id="admin-customer-name" type="text" minlength="2" required autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="admin-customer-phone">Phone / WhatsApp number</label>
+              <input id="admin-customer-phone" type="tel" required autocomplete="tel" placeholder="e.g. 0123456789" />
+            </div>
+            <div class="form-field">
+              <label for="admin-customer-pax">Number of pax</label>
+              <input id="admin-customer-pax" type="number" min="1" max="6" value="4" required />
+            </div>
+            <div class="form-field">
+              <label for="admin-booking-status">Booking status</label>
+              <select id="admin-booking-status">
+                <option value="PENDING">Pending</option>
+                <option value="CONFIRMED">Confirmed</option>
+              </select>
+            </div>
+            <div class="form-field form-field-wide">
+              <label for="admin-booking-notes">Notes (optional)</label>
+              <textarea id="admin-booking-notes" rows="2" placeholder="Add any customer requests"></textarea>
+            </div>
+          </div>
+          <p id="admin-booking-error" class="error-text hidden" role="alert"></p>
+          <button type="submit" class="btn btn-primary admin-submit">Save booking</button>
+        </form>
+      </section>
+
+      <div class="card">
+        <div class="admin-filters">
+          <div>
+            <label for="filter-date">Filter by Date</label>
+            <input id="filter-date" type="date" />
+          </div>
+          <div class="search-field">
+            <label for="search-bookings">Search bookings</label>
+            <input id="search-bookings" type="search" placeholder="Reference ID or customer name" />
+          </div>
+          <button id="clear-filter" type="button" class="btn btn-outline btn-sm">Show All Bookings</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Package</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Pax</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
