@@ -4,7 +4,7 @@
 A simple, mobile-first, short-term Raya photography booking website inspired by `icadeyou.com` (simplified to 3 setups/packages only). Customers view available dates on a calendar grid, pick an open time slot, submit their details, and click a WhatsApp button to inform the studio and pay manually via WhatsApp (handled by a human staff member).
 
 ## Two-Phase Roadmap
-1. **Phase 1 — Client Preview (`preview/`):** Static HTML, CSS, and vanilla JS only. Hosted on GitHub Pages for client approval. Uses browser `localStorage` for preview data (no backend).
+1. **Phase 1 — Client Preview (`raya-preview/`):** Static HTML, CSS, and vanilla JS only. Hosted on GitHub Pages for client approval by `.github/workflows/deploy-preview.yml`, which publishes only this folder. Uses browser `localStorage` for preview data (no backend).
 2. **Phase 2 — Production (`production/`):** Cloudflare Workers static assets and API with a D1 (SQLite) database.
 
 ## Coding Conventions
@@ -82,3 +82,4 @@ Status: `[ ]` to do · `[~]` changed but not tested · `[x]` tested.
 ## Change Log
 - **2026-12-31:** Initialized this progress tracker and recorded the unconfirmed Cloudflare proposal. Corrected the preview data description to `localStorage`. Files touched: `CLAUDE.md`.
 - **2026-12-31:** Recorded the approved Cloudflare Workers + D1 hosting decision and added the D1 schema/security guidance. The schema passed local SQLite checks for execution, slot uniqueness, and validation constraints; it has not been deployed to D1. Files touched: `CLAUDE.md`, `docs/SPECS.md`, `production/schema.sql`.
+- **2026-12-31:** Added a GitHub Pages Actions workflow that deploys only the client preview folder. Files touched: `.github/workflows/deploy-preview.yml`, `CLAUDE.md`.
